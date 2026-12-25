@@ -245,7 +245,7 @@ public sealed class Pet
         {
             // An old man's pace. It goes with the Fps of walk: change one without the other and his feet slide.
             case PetState.Walk: Walk(Size * 0.32 * dt); break;
-            case PetState.Run: Walk(Size * 6 * dt); break;
+            case PetState.Run: Walk(Size * 4 * dt); break;
             case PetState.Fall: Fall(dt); break;
             case PetState.Fly: Fly(dt); break;
             case PetState.Held or PetState.Gone: break;
