@@ -1,0 +1,22 @@
+# Push a tag such as v0.1.0 to test, build and publish a release.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # The live window tests need a real desktop, so they are run locally.
+      - run: dotnet test tests/Barfolk.Tests --filter "FullyQualifiedName!~WindowTests"
+      - run: dotnet publish src/Barfolk -c Release -o publish/Barfolk
+      - run: Compress-Archive -Path publish/Barfolk/* -DestinationPath Barfolk-win-x64.zip
+      - run: gh release create ${{ github.ref_name }} Barfolk-win-x64.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

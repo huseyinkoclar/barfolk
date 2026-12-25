@@ -1,0 +1,167 @@
+{
+  "hello": [
+    "Her şeyin babası geldi. Görev çubuğun artık Asgard toprağıdır.",
+    "Bir gözüm sende. Zaten bir tane var.",
+    "Valhalla'da internet kesildi, bir süre buradayım."
+  ],
+  "welcome": [
+    "Döndün demek. Ragnarök'ü sensiz başlatacaktık.",
+    "Neredeydin? Klavyenin başında nöbet tuttum. Tamam, uyudum.",
+    "Hoş geldin. Sen yokken dokuz diyarda hiçbir şey olmadı."
+  ],
+  "random": [
+    "Sleipnir'in sekiz bacağı var. Nal masrafını hiç sorma.",
+    "Bilgelik için bir gözümü verdim. İnternette bedavaymış.",
+    "Thor yine çekicini kaybetmiş. Üçüncü kez garantiye gönderiyoruz.",
+    "Loki'ye şifremi verdim. Evet, ben de duyunca şaşırdım.",
+    "Mızrağım Gungnir hedefini hiç şaşmaz. Senin imleç için aynısını söyleyemem.",
+    "İki kurdum var, Geri ve Freki. Soframdaki eti onlar yer, ben şarapla idare ederim.",
+    "Bir ağaçta dokuz gün asılı kaldım, rün öğrendim. Sen videoyu 2x izliyorsun.",
+    "Üç boyutlu film mi? Tek gözle mi? Sağ ol, almayayım.",
+    "Bifröst'te trafik var. Heimdall yine herkesin kimliğine bakıyor.",
+    "Şapkamın altında ne mi var? Bilgelik. Biraz da kepek."
+  ],
+  "report": [
+    "Yukarıdan baktım: masaüstün savaş meydanı gibi.",
+    "Tepeden bir tur attım. Düşman yok, ama çok sekme var.",
+    "Döndüm. Dokuz diyarı gezdim, en dağınığı senin masaüstün.",
+    "Kuzgunken her şey daha net. İki gözüm oluyor.",
+    "Yükseklik iyi geldi. Aşağıdan bakınca çok çalışıyor gibi duruyorsun."
+  ],
+  "long": [
+    "{min} dakikadır aynı yerdesin. Ben ağaçta asılıyken bile daha çok kıpırdadım.",
+    "{min} dakika oldu. Kalk bir su iç, Mimir'in kuyusundan olmasa da olur.",
+    "Kuş bakışı kontrol ettim: {min} dakikadır aynı pencere. Kuzgunlar endişeli."
+  ],
+  "share": [
+    "Ey ölümlüler, hepinizi tek gözümle görüyorum!",
+    "Seyirci var! Dur, sakalımı düzelteyim.",
+    "Mikrofonu kapalı olan kim? Heimdall her şeyi duyar.",
+    "Bu sunumu Valhalla'da da izliyorlar. Dik dur.",
+    "Soruları sona bırakın. Ragnarök'e daha var.",
+    "Ekranım görünüyor mu? Ben görünüyor muyum? Asıl soru bu.",
+    "Kamerası kapalı olanlar, uyuduğunuzu biliyorum."
+  ],
+  "night": [
+    "Bu saatte ya kahramanlar uyanıktır ya da yetişmeyen işler.",
+    "Güneşi kovalayan kurt Sköll bile yattı. Sen?",
+    "Gece kodlayan, sabah kendi yazdığını rün sanır."
+  ],
+  "poke": [
+    "Hop! Tanrıya parmakla dokunulmaz.",
+    "Buyur evlat, bir dilek mi, bir kehanet mi?",
+    "Şapkama dikkat!",
+    "Evet, gerçeğim. Hayır, bir daha deneme.",
+    "Kör tarafımdan yaklaşma!"
+  ],
+  "run": [
+    "Sleipnir yok, tabana kuvvet!",
+    "Stratejik geri çekilme! Kaçmıyorum!",
+    "Karşı kanadı tutuyorum!",
+    "Dizlerim bin yaşında, haberin olsun!"
+  ],
+  "flee": [
+    "Yeter! Ben uçtum!",
+    "Gidiyorum. Yukarıda tıklayan yok!",
+    "Bu çileyi kuzgunlar çeksin!"
+  ],
+  "return": [
+    "Çağırdın, geldim. Ama özür de bekliyorum.",
+    "Valhalla'da tam sofraya oturmuştum. Ne oldu?",
+    "Tamam, affettim. Bir daha dürtme."
+  ],
+  "wake": [
+    "Odin uykusunu böleni runik lanetle lanetlerim!",
+    "Ne var?! Ragnarök mü koptu?",
+    "Tam rüyamda iki gözüm vardı..."
+  ],
+  "stroke": [
+    "Hmm... sakalın solunu da ihmal etme.",
+    "Kurtlarım görmesin, itibarım var.",
+    "Tamam, sana Valhalla'da cam kenarı ayırdım."
+  ],
+  "drop": [
+    "Yggdrasil'de dokuz gün asılı kaldım, bu ne ki.",
+    "İniş mükemmeldi. Tek gözle bu kadar.",
+    "Bifröst'ten atsan daha yumuşaktı!"
+  ],
+  "raven": [
+    "Gak! Pardon, dilim hâlâ kuzgun.",
+    "Uçuş esnasında pilotu dürtmeyiniz.",
+    "Havadayken tıkladın, az daha saate çarpıyordum."
+  ],
+  "code": [
+    "Bilgelik için bir gözümü verdim. Sen noktalı virgül için ikisini de veriyorsun.",
+    "Bu kodu rünlerle yazsan daha okunaklı olurdu.",
+    "Çalışıyorsa dokunma. Bunu dağa kazımıştım.",
+    "Bug mı? Loki'nin işidir. Hep Loki.",
+    "Testleri yazdın mı? Tek gözümle bile görüyorum, yazmadın.",
+    "Değişken adı 'x2_son_yeni' mi? Kuzgunlarım bile ağladı."
+  ],
+  "terminal": [
+    "Siyah ekran, garip büyüler. İşte bu benim dilim.",
+    "O komutu iyi oku. Geri dönüş Hel üzerinden.",
+    "Kırmızı yazılar çıktı. Kan mı, hata mı?"
+  ],
+  "ai": [
+    "Yine o yapay kâhine mi soruyorsun? Ben buradayım ama.",
+    "Bana da sorardın eskiden. Kurban bile keserdin.",
+    "Mimir'in kesik başına danışırdım. Seninki daha az kokuyor.",
+    "Lütfen de, teşekkür et. Kehanetler nezaket ister."
+  ],
+  "browser": [
+    "Bu kadar sekmeyi Yggdrasil'in dalları taşımaz.",
+    "Araştırma mı yapıyorsun, kayboldun mu? Bana ikisi aynı görünüyor.",
+    "Huginn ve Muninn varken internete ne gerek var?"
+  ],
+  "video": [
+    "Valhalla'da da ziyafet var ama önce savaşıyoruz.",
+    "'Son bir video' yalanını Loki icat etti.",
+    "Reklamı geç, ömür kısa. Benimki değil, seninki."
+  ],
+  "music": [
+    "Biraz savaş borusu yok mu bu listede?",
+    "Bragi bunu duysa liri bırakırdı. İyi anlamda mı, bilmiyorum.",
+    "Ritim güzel. Kürek çekilir buna."
+  ],
+  "chat": [
+    "Eskiden mesajı kuzgunla yollardık. 'Görüldü' derdi yoktu.",
+    "Yazıyor... yazıyor... Destan mı yazıyor bu?",
+    "İş için yazıyorsun, değil mi? Değil mi?"
+  ],
+  "mail": [
+    "'Bilginize' ile başlayan savaşlar gördüm.",
+    "Herkesi yanıtla'ya basma. Ragnarök öyle başlar.",
+    "Saygılarımla mı? Ben 'kılıcımla' yazardım."
+  ],
+  "social": [
+    "Kaydır, kaydır... Midgard'ın sonu yok evlat.",
+    "Beğeni toplayana değil, savaşana yer var Valhalla'da.",
+    "Bir gözle bakıyorum, yine de fazla."
+  ],
+  "shopping": [
+    "Sepetteki o şey seni Valhalla'ya götürmez.",
+    "Cüceler olsa elde döverdi, hem kargo bedava.",
+    "Yağmaya gitmek daha ucuzdu."
+  ],
+  "office": [
+    "Tablolar... Cücelerin hazine defteri gibi.",
+    "Kaydettin mi? Kehanetim var: kaydetmedin.",
+    "Biz bunu taşa kazırdık, sürüm karmaşası olmazdı."
+  ],
+  "design": [
+    "İki piksel sola. Güven bana, tek gözle hizalama ustasıyım.",
+    "Logoyu büyüt. Hayır, daha büyük. Tanrı buyruğu.",
+    "Güzel olmuş. Bir de kuzgun koysan?"
+  ],
+  "games": [
+    "Savaş mı? Sonunda! Sağ kanattan ben gelirim.",
+    "Kütüphanede yüz oyun, yine aynısı. Kader böyle bir şey.",
+    "Kaybedersen Valkürler almaz, haberin olsun."
+  ],
+  "files": [
+    "'Yeni klasör (7)'. Bir medeniyet böyle çöker.",
+    "Aradığın dosya İndirilenler'de. Hep orada.",
+    "Bu klasörde Loki bile yolunu bulamaz."
+  ]
+}

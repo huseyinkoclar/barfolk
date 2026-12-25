@@ -1,0 +1,25 @@
+{
+  "Browsers": ["chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "zen"],
+  "Sites": {
+    "meeting": ["Google Meet", "Meet - ", "Zoom Meeting", "Microsoft Teams"],
+    "video": ["YouTube", "Netflix", "Twitch", "Prime Video", "Disney+"],
+    "ai": ["Claude", "ChatGPT", "Gemini", "PixelLab"],
+    "code": ["GitHub", "Stack Overflow", "GitLab", "localhost"],
+    "mail": ["Gmail", "Outlook"],
+    "social": ["Instagram", "Reddit", "LinkedIn", "Facebook", "TikTok", " / X"],
+    "shopping": ["Amazon", "Trendyol", "Hepsiburada", "Sepetim"]
+  },
+  "Apps": {
+    "meeting": ["Zoom", "ms-teams", "Teams"],
+    "ai": ["claude", "ChatGPT"],
+    "code": ["Code", "Cursor", "devenv", "rider64", "idea64", "pycharm64", "webstorm64", "studio64", "sublime_text", "zed"],
+    "terminal": ["WindowsTerminal", "powershell", "pwsh", "cmd", "mintty", "alacritty", "wezterm-gui"],
+    "music": ["Spotify"],
+    "chat": ["Discord", "WhatsApp", "WhatsApp.Root", "Telegram", "slack"],
+    "mail": ["OUTLOOK", "olk", "thunderbird"],
+    "office": ["EXCEL", "WINWORD", "POWERPNT", "Notion", "Obsidian", "ClickUp"],
+    "design": ["Photoshop", "Illustrator", "Figma", "blender", "Aseprite"],
+    "games": ["steam", "steamwebhelper", "EpicGamesLauncher"],
+    "files": ["explorer"]
+  }
+}
