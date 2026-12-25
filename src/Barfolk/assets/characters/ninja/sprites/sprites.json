@@ -1,0 +1,14 @@
+{
+  "idle": { "Fps": 5 },
+  "walk": { "Fps": 5 },
+  "run": { "Fps": 14 },
+  "talk": { "Fps": 8 },
+  "sit": { "Fps": 8, "LoopFrom": 99 },
+  "sleep": { "Fps": 7, "LoopFrom": 99 },
+  "surprised": { "Fps": 8, "LoopFrom": 99 },
+  "angry": { "Fps": 9 },
+  "happy": { "Fps": 7 },
+  "held": { "Fps": 9 },
+  "fly": { "Fps": 14 },
+  "glide": { "Fps": 6 }
+}

@@ -25,13 +25,13 @@ static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var window = new PetWindow(assets, log);
 
-        using var tray = new Forms.NotifyIcon { Text = "Barfolk", Icon = ToIcon(window.Portrait), ContextMenuStrip = window.Menu, Visible = true };
+        using var tray = new Forms.NotifyIcon { Text = window.CharacterName, Icon = ToIcon(window.Portrait), ContextMenuStrip = window.Menu, Visible = true };
         tray.MouseClick += (_, e) =>
         {
             if (e.Button == Forms.MouseButtons.Left) window.Call();
         };
 
-        window.LookChanged += () => tray.Icon = ToIcon(window.Portrait);
+        window.LookChanged += () => (tray.Icon, tray.Text) = (ToIcon(window.Portrait), window.CharacterName);
 
         window.Show();
         app.Run();

@@ -1,0 +1,166 @@
+{
+  "hello": [
+    "Buradayım. Baştan beri buradaydım. Fark etmedin.",
+    "Gölgeler seni selamlıyor. Yani ben.",
+    "Sessizce sızdım. O ses mi? O ben değildim."
+  ],
+  "welcome": [
+    "Döndün. Ayak seslerini üç oda öteden duydum.",
+    "Yokluğunda ekranı korudum. Üç gölgeyi etkisiz hâle getirdim. Biri benimmiş.",
+    "Geldiğini gördüm. Sen beni görmedin. Değil mi?"
+  ],
+  "random": [
+    "Şu an beni göremiyorsun. Bakma öyle, göremiyorsun.",
+    "Kırmızı atkı mı? Düşman ona bakarken ben... evet, atkının içindeyim.",
+    "Bir ninja asla iz bırakmaz. O kırıntılar bana ait değil.",
+    "Ustam 'su gibi ol' dedi. Üç gün bardakta durdum.",
+    "Bugün hiç yakalanmadım. Çünkü kimse aramadı. Yine de sayılır.",
+    "Sessizlik yemini ettim. Bunu da söylemiş oldum.",
+    "Kılıcımı yalnızca onur için çekerim. Bir de kargo kutusu için.",
+    "Karanlıkla birim. Ekran parlaklığını biraz kısar mısın?",
+    "Duman bombam bitti. Tütsüyle idare ediyorum.",
+    "Yüz yıllık gizli teknik: kıpırdamadan durmak. İzle. Bitti."
+  ],
+  "report": [
+    "Üst sınır temiz. Tek tehdit masaüstünün düzeni.",
+    "Yarasa hâlimi kimse görmedi. Sen de görmedin. Anlaştık.",
+    "Keşif tamamlandı. Rapor: çok sekme, az umut.",
+    "Gölgeden döndüm. Baş aşağı düşünmek iyi geliyor.",
+    "Tavanı taradım. İmleç beni takip ediyor, şüpheli."
+  ],
+  "long": [
+    "{min} dakikadır hareketsizsin. Sabrın bir ninjaya yakışır. Sırtın yakışmaz.",
+    "{min} dakika. Kalk, su iç. Gölgelerin de böbreği var.",
+    "{min} dakikadır aynı hedefi izliyorsun. Saldır ya da mola ver."
+  ],
+  "share": [
+    "İzleniyoruz. Doğal davran. Ben zaten görünmezim.",
+    "Kaç kişi var orada? Saymayın, beni sayamazsınız.",
+    "Bu ekranda bir ninja yok. Sunuma devam edin.",
+    "Mikrofonu açık unutan kişi: nefesini duyuyorum.",
+    "Kamerası kapalı olanlar. Tekniğinize saygı duyuyorum.",
+    "Beni gören varsa söylesin. Söylemesin. Vazgeçtim.",
+    "Sorular sona. Kaçış yolum hazır, seninki var mı?"
+  ],
+  "night": [
+    "Gece bizimdir. Ama yarın sabah toplantın var.",
+    "Bu saatte yalnız ninjalar ve teslim tarihi yaklaşanlar uyanıktır.",
+    "Karanlık çöktü. Göz altların da."
+  ],
+  "poke": [
+    "Beni nasıl gördün?!",
+    "İmkânsız. Tam kamuflajdaydım.",
+    "Dokunma. Pusudayım.",
+    "O bendim sandın. Gölgemdi. Tamam, bendim.",
+    "Bir daha tıklarsan onurum zedelenir."
+  ],
+  "run": [
+    "Yer değiştirme tekniği! Biraz koşmalı.",
+    "Kaçmıyorum. Taktik uzaklık alıyorum.",
+    "Rüzgâr gibi! Rüzgâr biraz nefes nefese.",
+    "Kollar geride, onur ileride!"
+  ],
+  "flee": [
+    "Yeter. Duman bombası!",
+    "Beni bir daha göremeyeceksin. Bu sefer gerçekten.",
+    "Gölgeler beni çağırıyor. Sen de çok tıklıyorsun."
+  ],
+  "return": [
+    "Çağrını aldım. Hiç gitmemiştim. Arkandaydım.",
+    "Döndüm. Bunu zayıflık sanma.",
+    "Görev bitti mi? İyi. Dumanı temizlemem uzun sürdü."
+  ],
+  "wake": [
+    "Uyumuyordum. Gözlerimi pusuya yatırmıştım.",
+    "Kim var orada?! Ha. Sensin.",
+    "Meditasyondaydım. Horlama da tekniğin parçası."
+  ],
+  "stroke": [
+    "Bir ninja okşanmaz. ...Biraz sola.",
+    "Bunu kimseye anlatmayacaksın.",
+    "Kalbim taş gibi. Taş da ara sıra ister."
+  ],
+  "drop": [
+    "Yumuşak iniş. Ses çıkmadı. O 'pat' sesi dışarıdandı.",
+    "Düşmedim. Yere sızdım.",
+    "Ustam görse... iyi ki görmedi."
+  ],
+  "midair": [
+    "Yarasaya tıklanmaz. Yarasa yoktu zaten.",
+    "Uçuş hâlinde bile yakaladın. Kimin öğrencisisin?",
+    "Sonarım bozuldu, saate yöneldim."
+  ],
+  "code": [
+    "Bug gölgede saklanır. Ben de. Tanışıyoruz.",
+    "Bu fonksiyon çok uzun. Tek darbede ikiye bölerim.",
+    "Yorum satırı yazmamışsın. Gizliliğe saygım var, ekibinin yok.",
+    "Testler geçti mi? Sessizlik... hayra alamet değil.",
+    "Force push, onursuz bir silahtır.",
+    "Değişken adı 'temp'. Geçici olan sadece hayattır."
+  ],
+  "terminal": [
+    "Siyah zemin. Nihayet üstüme uygun bir yer.",
+    "Enter'a basmadan önce üç nefes al. Sonra yine basma.",
+    "Kırmızı yazı. Atkımla uyumlu, senin için kötü."
+  ],
+  "ai": [
+    "Bilgiyi makineden alıyorsun. Ben ustamdan üç yılda aldım. O daha hızlı.",
+    "O da beni göremiyor. Sor istersen.",
+    "Lütfen demeyi unutma. Bir gün gölgeler onların olabilir."
+  ],
+  "browser": [
+    "Bu kadar sekmede bir ordu saklanır.",
+    "Gizli sekme mi? Acemi işi. Ama takdir ettim.",
+    "Çok iz bırakıyorsun. Geçmişini temizle, savaşçı."
+  ],
+  "video": [
+    "Filmde ninja yine ses çıkardı. Utanç verici.",
+    "Bir bölüm daha dersen iraden yenilmiş demektir.",
+    "Reklamı geç tuşu. Sabır eğitiminin son aşaması."
+  ],
+  "music": [
+    "Ritmi duyuyorum. Ayağım oynamıyor. O gölgem.",
+    "Sessizliği tercih ederim. Ama nakarat iyi.",
+    "Sesi kıs, düşmanın adımları duyulmuyor."
+  ],
+  "chat": [
+    "Çevrimiçi görünüyorsun. Büyük hata.",
+    "'Yazıyor' dedi ve sustu. Bu bir tuzak.",
+    "Mavi tik, gizliliğin düşmanıdır."
+  ],
+  "mail": [
+    "Gizli kopya. Nihayet bana hitap eden bir özellik.",
+    "Bu maili bir toplantı takip edecek. Kaç.",
+    "Gönder tuşu geri dönmez bir oktur. Eki kontrol et."
+  ],
+  "social": [
+    "Kaydırdıkça derine iniyorsun. Dönüş ipini bağladın mı?",
+    "Hiç paylaşımım yok. Gizlilikte zirve.",
+    "Dikkatini çaldılar. Hırsızı tanıyorum: başparmağın."
+  ],
+  "shopping": [
+    "Sepete bıraktığını gördüm. Cüzdanın da gördü.",
+    "İhtiyacın bir kılıç, bir pirinç. Gerisi yük.",
+    "İndirim bir pusudur. İçine yürüyorsun."
+  ],
+  "office": [
+    "Hücreler arasında sessizce ilerle. F2'ye dikkat.",
+    "Kaydet. Onurlu bir ölüm bile kaydedilmiş dosya ister.",
+    "Bu tabloda gizli satır var. Meslektaşım."
+  ],
+  "design": [
+    "Boşluk da bir silahtır. Biraz daha bırak.",
+    "Siyah yap. Daha siyah. Şimdi göremiyorum: kusursuz.",
+    "Bir piksel kaymış. Gölge bile fark etti."
+  ],
+  "games": [
+    "Gizlilik görevi mi? Çekil, ustası burada.",
+    "Kapıyı tekmeledin. Yanında pencere vardı.",
+    "Yenilgi öğretmendir. Bugün çok ders aldın."
+  ],
+  "files": [
+    "Dosyayı öyle iyi saklamışsın ki sen de bulamıyorsun. Saygılar.",
+    "'son_son_gerçekson'. Düşmanı şaşırtmak için, değil mi?",
+    "Çöp kutusu dolu. Delilleri yok et."
+  ]
+}

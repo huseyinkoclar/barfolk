@@ -5,7 +5,7 @@ using System.Windows.Media;
 
 namespace Barfolk;
 
-/// <summary>The speech bubble: a second small window that follows Odin.</summary>
+/// <summary>The speech bubble: a second small window that follows the character.</summary>
 public sealed class Bubble : Window
 {
     readonly PixelFrame _frame = new();

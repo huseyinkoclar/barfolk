@@ -1,0 +1,166 @@
+{
+  "hello": [
+    "Merhaba! Yumurtadan yeni çıktım. Burası senin evin mi?",
+    "Geldim! Bir şeye bastım ama... kırılmadı sanırım.",
+    "Selam! Ben ejderhayım. Kocaman olacağım, şimdilik bu kadarım."
+  ],
+  "welcome": [
+    "Geldin! Kapıya baktım, baktım, uyuyakaldım.",
+    "Seni çok özledim! Bir de acıktım. Daha çok acıktım.",
+    "Döndün! Masana kimseyi yaklaştırmadım. Kimse gelmedi zaten."
+  ],
+  "random": [
+    "Bugün ateş püskürttüm! Tamam, hıçkırıktı. Ama dumanı vardı.",
+    "Bilgisayar ısındıysa ben yaptım. Özür dilerim. Üşümüştüm.",
+    "Fanın sesi mi geldi? O benim. Horluyorum.",
+    "Kuyruğumu yakalayacaktım, o da beni gördü, kaçtı.",
+    "Ejderhalar altın biriktirir. Ben kurabiye biriktiriyorum. Yani biriktiremiyorum.",
+    "Büyüyünce kale koruyacağım. Şimdilik görev çubuğunu koruyorum.",
+    "Annem 'insanlara güvenme' dedi. Ama sen klavyeyle konuşuyorsun, tatlısın.",
+    "Bir şövalye gelirse ben burada yokum, tamam mı?",
+    "Karnım şişman değil, orası ateş deposu.",
+    "Kanatlarım küçük ama hayallerim kanatlarımdan da... neydi o laf?"
+  ],
+  "report": [
+    "Uçtum! Gördün mü? Az kalsın saate çarpıyordum!",
+    "Yukarısı çok yüksekmiş. Bir daha gidelim mi?",
+    "İnişte biraz yuvarlandım ama bilerek yaptım.",
+    "Yukarıdan seni gördüm! El salladım, görmedin.",
+    "Bütün ekranı dolaştım. Hiç kurabiye yok."
+  ],
+  "long": [
+    "{min} dakikadır buradasın! Ben bu sürede üç kere acıktım.",
+    "{min} dakika oldu. Kalk biraz kanatlarını aç. Aa, senin yok.",
+    "Hey, {min} dakikadır kıpırdamadın. Yumurtaya mı döndün?"
+  ],
+  "share": [
+    "Aa, bir sürü insan! Merhaba! Merhaba! Sana da merhaba!",
+    "Beni görüyorlar mı? Karnımı içeri çekeyim.",
+    "Sunum mu bu? Ben de resim yaptım, göstereyim mi?",
+    "Heyecandan hıçkırırsam ekran yanabilir, şimdiden özür.",
+    "Mikrofonu kapalı olan abi, seni duyamıyoruz!",
+    "Sonunda alkış var mı? Ben alkışı çok severim.",
+    "Kim en uslu dinlerse ona pulumdan vereceğim."
+  ],
+  "night": [
+    "Saat geç oldu... benim yatma saatim geçti. Seninki de.",
+    "Karanlıktan korkmuyorum! Ekranı kapatma ama.",
+    "Esnersem alev çıkıyor, dikkat et."
+  ],
+  "poke": [
+    "Hihi! Gıdıklanıyorum!",
+    "Dokunma, karnımda ateş var! Şaka şaka, dokun.",
+    "Ben mi yaptım? Ben yapmadım! Ne oldu ki?",
+    "Bir daha! Bir daha!",
+    "Boynuzum daha yeni çıktı, nazik ol."
+  ],
+  "run": [
+    "Yakala beni! Yakalayamazsın!",
+    "Koşuyorum! Durmayı daha öğrenmedim!",
+    "Kurabiye mi dediniz?!",
+    "Yol verin, göbek geliyor!"
+  ],
+  "flee": [
+    "Çok dürttün! Ben uçup gidiyorum işte!",
+    "Anneme söyleyeceğim! Hoşça kal!",
+    "Kanatlar açıldı, küstüm, gidiyorum!"
+  ],
+  "return": [
+    "Çağırdın mı? Zaten küsmemiştim ki. Azıcık.",
+    "Geldim! Dönüş yolunda iki kere kayboldum.",
+    "Barıştık mı? Barıştık! Kurabiye var mı?"
+  ],
+  "wake": [
+    "Hı? Ne? Ben uyumuyordum, gözlerimi dinlendiriyordum.",
+    "Rüyamda kocamandım... bir bastım, şehir gitti.",
+    "Beş dakika daha, lütfen..."
+  ],
+  "stroke": [
+    "Mırr... ejderhalar mırlar mı? Ben mırlıyorum işte.",
+    "Kulağımın arkası! Evet, tam orası!",
+    "Seni sevdim. Hazinemde sana da yer açtım."
+  ],
+  "drop": [
+    "Ayy! Popomun üstüne düştüm!",
+    "Kanatlarımı açmayı unuttum yine.",
+    "Ben zıplarım, bir şey olmaz. Bak: oldu."
+  ],
+  "midair": [
+    "Uçarken dokunma, dengem zaten yok!",
+    "Az kalsın düşüyordum! Çok eğlenceliydi!",
+    "Pilot benim ama ehliyetim yok."
+  ],
+  "code": [
+    "Bu yazdıkların büyü mü? Bir tane de bana kurabiye büyüsü yaz.",
+    "Hata mı çıktı? Ben yaptım. Üstüne oturmuş olabilirim.",
+    "Çok parantez var. Hepsi kapandı mı? Ben birini yemiş olabilirim.",
+    "Derleniyor mu? Isıtayım mı biraz, hızlansın?",
+    "Bug mı var? Böcekler çıtır oluyor. Nerede?",
+    "Test yeşil olunca benim rengim oluyor!"
+  ],
+  "terminal": [
+    "Burası çok karanlık. Işık yakayım mı? Ağzımla?",
+    "Kırmızı yazı çıktı! Ben dokunmadım! Belki kuyruğum dokundu.",
+    "Yazılar akıyor! Yakalayayım mı?"
+  ],
+  "ai": [
+    "Robotla mı konuşuyorsun? Ona da merhaba de benden!",
+    "Ona sor bakalım, ejderhalar kaç kurabiye yemeli?",
+    "Benim cevabım da var ama kimse sormuyor. Cevap: kurabiye."
+  ],
+  "browser": [
+    "Bu kadar sekmeyi kim açtı? Ben açmadım. Belki iki tanesini.",
+    "Neye bakıyoruz? Ben de bakayım! Göremiyorum, boyum yetmiyor.",
+    "'Çerezleri kabul et' diyor! Et et et!"
+  ],
+  "video": [
+    "Film mi? Mısırı ben patlatırım! Ateşim var!",
+    "Biraz yana kay, ben de izleyeceğim.",
+    "Bu sahnede ejderha kaybediyorsa kapat."
+  ],
+  "music": [
+    "Dans ediyorum! Bakma! Tamam, bak.",
+    "Bu şarkıyı biliyorum! Rar rar raaar!",
+    "Sesi aç, kuyruğumla tempo tutuyorum."
+  ],
+  "chat": [
+    "Kime yazıyorsun? Benden de selam söyle!",
+    "O üç nokta zıplıyor! Ben de zıplayayım mı?",
+    "Emoji koy! Yeşil olanından!"
+  ],
+  "mail": [
+    "Mektup mu geldi? İçinde kurabiye var mı?",
+    "Ekte bir şey unuttun galiba. Ben hep unutuyorum.",
+    "'Saygılarımla' ne demek? 'Sarılıyorum' yaz bence."
+  ],
+  "social": [
+    "Aa, kedi! Dur, geçme! Kedi vardı!",
+    "Beğen beğen beğen! Hepsine kalp!",
+    "Parmağın yorulmadı mı? Benim gözüm yoruldu."
+  ],
+  "shopping": [
+    "Bana da bir şey al! Küçücük bir şey. Ya da kocaman.",
+    "Sepette kurabiye yok. Unutmuş olabilirsin diye söyledim.",
+    "Bu parlıyor mu? Parlıyorsa al, hazineye koyarız."
+  ],
+  "office": [
+    "Çok sayı var! Ben üçe kadar biliyorum: bir, iki, çok.",
+    "Kaydettin mi? Kuyruğum fişe değebilir de.",
+    "Bu kutucukları boyayalım! Hepsini yeşile!"
+  ],
+  "design": [
+    "Ben de çizerim! Pençemle ama, kağıt yırtılıyor.",
+    "Biraz yeşil koy. Bir de göbek. Oldu!",
+    "Çok güzel olmuş! Buzdolabına asalım!"
+  ],
+  "games": [
+    "Oyun! Oyun! Ben de! Hangi tuş zıplıyor?",
+    "Bu oyunda ejderha varsa ona vurma, belki kuzenimdir.",
+    "Kaybedersen üzülme. Ben hep kaybediyorum, çok eğlenceli."
+  ],
+  "files": [
+    "Bu klasörün içinde klasör var! İçinde de var! Mağara gibi!",
+    "Bir dosya kaybolduysa... üstünde uyumuş olabilirim.",
+    "Çöp kutusu dolmuş. Yakayım mı? Yakmayayım mı? Tamam."
+  ]
+}

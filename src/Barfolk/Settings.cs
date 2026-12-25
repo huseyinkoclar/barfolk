@@ -11,6 +11,7 @@ public sealed class Settings
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Barfolk", "settings.json");
 
     public bool Muted { get; set; }
+    public string? Character { get; set; }
     public string? Look { get; set; }
 
     public static Settings Load()

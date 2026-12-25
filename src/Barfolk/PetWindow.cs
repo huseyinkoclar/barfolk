@@ -14,14 +14,13 @@ namespace Barfolk;
 /// <summary>Draws the pet, feeds it mouse input, and decides when he comments on what you are doing.</summary>
 public sealed class PetWindow : Window
 {
-    const string Character = "odin"; // the only one so far: a folder in assets/characters
     static readonly TimeSpan AwayAfter = TimeSpan.FromMinutes(5), LongStay = TimeSpan.FromMinutes(45);
 
-    readonly string _spriteFolder;
-    readonly List<KeyValuePair<string, string>> _looks;
-    Sprites _sprites = null!; // set by Wear
+    readonly List<Character> _characters;
+    Character _character = null!; // these four are set by Become
     string _look = "";
-    readonly Lines _lines;
+    Sprites _sprites = null!;
+    Lines _lines = null!;
     readonly Activity _activity;
     readonly Settings _settings = Settings.Load();
     readonly Bubble _bubble = new();
@@ -52,11 +51,8 @@ public sealed class PetWindow : Window
     public PetWindow(string assets, StreamWriter? log)
     {
         _log = log;
-        var character = Path.Combine(assets, "characters", Character);
-        _spriteFolder = Path.Combine(character, "sprites");
-        _looks = Sprites.Looks(_spriteFolder);
-        Wear(_looks.Any(l => l.Key == _settings.Look) ? _settings.Look! : _looks[0].Key);
-        _lines = Lines.Load(Path.Combine(character, "lines", "tr.json"));
+        _characters = Character.All(assets);
+        Become(_settings.Character ?? Character.Default, _settings.Look);
         _activity = Activity.Load(Path.Combine(assets, "apps.json"));
         _pet = new Pet(Screens(), _sprites.BodyHeight * _scale);
         _pet.Speak += OnPetSpeaks;
@@ -98,13 +94,19 @@ public sealed class PetWindow : Window
 
     public event Action? LookChanged;
 
+    public string CharacterName => _character.Name;
+
     /// <summary>Him as he stands, for the tray icon.</summary>
     public BitmapSource Portrait => _sprites.Get("idle", false).Frames[0];
 
-    public void Wear(string look)
+    /// <summary>Swap the character or his look on the spot; an unknown one falls back to the default.</summary>
+    public void Become(string id, string? look = null)
     {
-        _sprites = new Sprites(_spriteFolder, look);
-        _look = look;
+        var character = _characters.Find(c => c.Id == id) ?? _characters[0];
+        if (character != _character) _lines = Lines.Load(character.Lines);
+        _character = character;
+        _look = character.LookOr(look);
+        _sprites = new Sprites(character.Sprites, _look);
         if (_pet is null) return; // still starting
         ApplyDpi(_dpi);
         if (IsVisible) Frame();
@@ -141,12 +143,12 @@ public sealed class PetWindow : Window
             : strip.FrameAt(_pet.StateTime);
         if (_image.Source != strip.Frames[frame]) _image.Source = strip.Frames[frame];
 
-        var padding = (_pet.IsRaven ? _sprites.Padding : strip.Padding) * _scale;
+        var padding = (_pet.InFlight ? _sprites.Padding : strip.Padding) * _scale;
         Native.Move(_hwnd, _pet.X - _canvas / 2, _pet.Y - _canvas + padding);
 
         if (_bubble.IsVisible)
         {
-            if (now >= _bubbleUntil || _pet.IsRaven) _bubble.Hide();
+            if (now >= _bubbleUntil || _pet.InFlight) _bubble.Hide();
             else _bubble.Follow(_pet.X, _pet.Y - _pet.Size, _pet.Y, ScreenAt(_pet.X), _dpi);
         }
 
@@ -156,7 +158,7 @@ public sealed class PetWindow : Window
             PetState.Fly or PetState.Run or PetState.Fall or PetState.Held => 16,
             PetState.Walk => 40,
             _ when _pet.CountingClicks => 50,
-            PetState.ToRaven or PetState.ToOdin or PetState.Rise => 50,
+            PetState.TakeOff or PetState.Land or PetState.Rise => 50,
             PetState.Sleep or PetState.Sit => _pet.StateTime < 1.6 ? 50 : 500, // sitting down, then not moving
             _ => 125,
         });
@@ -184,7 +186,7 @@ public sealed class PetWindow : Window
 
     void Say(string? text)
     {
-        if (text is null || !IsVisible || _pet.IsRaven) return;
+        if (text is null || !IsVisible || _pet.InFlight) return;
         Log("say: " + text);
         var seconds = 2.5 + text.Length * 0.06;
         _bubbleUntil = _clock.Elapsed + TimeSpan.FromSeconds(seconds);
@@ -333,7 +335,7 @@ public sealed class PetWindow : Window
         Frame();
     }
 
-    /// <summary>Shared by the right click on Odin and the tray icon; rebuilt each time it opens.</summary>
+    /// <summary>Shared by the right click on him and the tray icon; rebuilt each time it opens.</summary>
     public Forms.ContextMenuStrip Menu { get; } = new();
 
     void FillMenu()
@@ -347,26 +349,32 @@ public sealed class PetWindow : Window
         else
         {
             Add("Bir şey söyle", Comment);
-            Add("Kuzgun ol, uç", () => { _pet.StartFlight(); Frame(); });
+            Add(_character.Fly, () => { _pet.StartFlight(); Frame(); });
             Add("Uyu", () => { _pet.Nap(); Frame(); });
         }
         menu.Items.Add(new Forms.ToolStripSeparator());
-        if (_looks.Count > 1)
+        void AddChoice(string title, IEnumerable<(string Name, bool Current, Action Pick)> choices)
         {
-            var looks = new Forms.ToolStripMenuItem("Görünüm");
-            foreach (var (look, name) in _looks)
-                looks.DropDownItems.Add(new Forms.ToolStripMenuItem(name, null, (_, _) =>
-                {
-                    Wear(look);
-                    _settings.Look = look;
-                    _settings.Save();
-                }) { Checked = look == _look });
-            menu.Items.Add(looks);
+            var list = new Forms.ToolStripMenuItem(title);
+            foreach (var (name, current, pick) in choices)
+                list.DropDownItems.Add(new Forms.ToolStripMenuItem(name, null, (_, _) => pick()) { Checked = current });
+            if (list.DropDownItems.Count > 1) menu.Items.Add(list);
         }
+        AddChoice("Karakter", _characters.Select(c => (c.Name, c == _character, (Action)(() => Choose(c.Id, _settings.Look)))));
+        AddChoice("Görünüm", (_character.Looks ?? []).Select(l => (l.Value, l.Key == _look, (Action)(() => Choose(_character.Id, l.Key)))));
         Add("Sus", () => { _settings.Muted = !_settings.Muted; _settings.Save(); }, _settings.Muted);
         Add("Windows ile başlat", () => Settings.StartsWithWindows = !Settings.StartsWithWindows, Settings.StartsWithWindows);
         menu.Items.Add(new Forms.ToolStripSeparator());
         Add("Çık", () => Application.Current.Shutdown());
+    }
+
+    void Choose(string id, string? look)
+    {
+        var newcomer = id != _character.Id;
+        Become(id, look);
+        (_settings.Character, _settings.Look) = (id, look);
+        _settings.Save();
+        if (newcomer) Say(_lines.Pick("hello"));
     }
 
     // ---- screens ----

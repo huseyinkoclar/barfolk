@@ -1,12 +1,12 @@
 namespace Barfolk;
 
-public enum PetState { Idle, Walk, Run, Sit, Sleep, Rise, Surprised, Angry, Happy, Held, Fall, ToRaven, Fly, ToOdin, Gone }
+public enum PetState { Idle, Walk, Run, Sit, Sleep, Rise, Surprised, Angry, Happy, Held, Fall, TakeOff, Fly, Land, Gone }
 
 /// <summary>Usable part of a monitor in physical pixels; Bottom is the top edge of the taskbar.</summary>
 public readonly record struct Area(double Left, double Top, double Right, double Bottom);
 
 /// <summary>
-/// Odin's behaviour, with no UI in it. X/Y is the point between his feet in physical pixels.
+/// The behaviour every character shares, with no UI in it. X/Y is the point between his feet in physical pixels.
 /// The window calls Tick and the mouse methods, then draws Animation at X/Y.
 /// </summary>
 public sealed class Pet
@@ -51,12 +51,12 @@ public sealed class Pet
     public double StateTime { get; private set; }
     public bool Descending { get; private set; }
 
-    /// <summary>A raven, or about to be one: also while he is still getting up to take off.</summary>
-    public bool Airborne => State is PetState.ToRaven or PetState.Fly or PetState.ToOdin or PetState.Gone
-        || State == PetState.Rise && _afterRise.State == PetState.ToRaven;
+    /// <summary>Flying, or about to: also while he is still getting up to take off.</summary>
+    public bool Airborne => State is PetState.TakeOff or PetState.Fly or PetState.Land or PetState.Gone
+        || State == PetState.Rise && _afterRise.State == PetState.TakeOff;
 
-    /// <summary>In raven shape or changing: moving too fast for anyone to read a bubble.</summary>
-    public bool IsRaven => Airborne && State != PetState.Rise;
+    /// <summary>In the air or changing shape: moving too fast for anyone to read a bubble.</summary>
+    public bool InFlight => Airborne && State != PetState.Rise;
 
     /// <summary>He flew off, or is flying off, and only Return brings him back.</summary>
     public bool Left => _leaving;
@@ -77,19 +77,19 @@ public sealed class Pet
         PetState.Angry => "angry",
         PetState.Happy => "happy",
         PetState.Held or PetState.Fall => "held",
-        PetState.ToRaven or PetState.ToOdin => "transform",
+        PetState.TakeOff or PetState.Land => "transform",
         PetState.Fly => Descending ? "glide" : "fly",
         _ => _talkLeft > 0 ? "talk" : "idle",
     };
 
     /// <summary>
     /// How far into the animation he is (0..1) in the states that play it exactly once, otherwise null.
-    /// Getting up and turning back into Odin play it backwards.
+    /// Getting up and landing play it backwards.
     /// </summary>
     public double? Progress => State switch
     {
-        PetState.ToRaven => Math.Min(1, StateTime / TransformTime),
-        PetState.ToOdin => 1 - Math.Min(1, StateTime / TransformTime),
+        PetState.TakeOff => Math.Min(1, StateTime / TransformTime),
+        PetState.Land => 1 - Math.Min(1, StateTime / TransformTime),
         PetState.Rise => 1 - Math.Min(1, StateTime / RiseTime),
         _ => null,
     };
@@ -133,7 +133,7 @@ public sealed class Pet
     /// <summary>One click makes him talk, two make him run to the far corner, three chase him off.</summary>
     public void Click()
     {
-        if (State == PetState.Fly && _landingLine is not null) _landingLine = "raven"; // he answers once he has landed
+        if (State == PetState.Fly && _landingLine is not null) _landingLine = "midair"; // he answers once he has landed
         if (Airborne || _takeOff || State is PetState.Held or PetState.Fall) return;
         _clicks++;
         _clickWait = ClickGap;
@@ -203,7 +203,7 @@ public sealed class Pet
         Enter(PetState.Fall, double.MaxValue);
     }
 
-    /// <summary>Turn into a raven, sweep the top of the screen, land somewhere and say a line. Without a line he quietly flies home.</summary>
+    /// <summary>Take off, sweep the top of the screen, land somewhere and say a line. Without a line he quietly flies home.</summary>
     public bool StartFlight(string? landingLine = "report")
     {
         if (Airborne || _takeOff || State is PetState.Held or PetState.Fall) return false;
@@ -212,7 +212,7 @@ public sealed class Pet
         ScheduleFlight();
         _takeOff = _talkLeft > 0;
         if (_takeOff) Enter(PetState.Idle, double.MaxValue);
-        else Enter(PetState.ToRaven, TransformTime);
+        else Enter(PetState.TakeOff, TransformTime);
         return true;
     }
 
@@ -222,7 +222,7 @@ public sealed class Pet
         if (!_leaving) return;
         _leaving = false;
         _landingLine = "return";
-        if (_takeOff || State is PetState.ToRaven or PetState.Rise) return; // not off the ground yet, so this becomes a normal flight
+        if (_takeOff || State is PetState.TakeOff or PetState.Rise) return; // not off the ground yet, so this becomes a normal flight
         var home = Areas[0];
         if (State == PetState.Gone) (X, Y) = (home.Left + (home.Right - home.Left) * 0.3, home.Top);
         var points = new List<(double X, double Y)> { (X, Y) };
@@ -239,7 +239,7 @@ public sealed class Pet
         _stateLeft -= dt;
         _talkLeft -= dt;
         if (_clicks > 0 && (_clickWait -= dt) <= 0) AnswerClicks();
-        else if (_takeOff && _talkLeft <= 0) { _takeOff = false; Enter(PetState.ToRaven, TransformTime); }
+        else if (_takeOff && _talkLeft <= 0) { _takeOff = false; Enter(PetState.TakeOff, TransformTime); }
 
         switch (State)
         {
@@ -252,10 +252,10 @@ public sealed class Pet
             case PetState.Rise:
                 if (_stateLeft <= 0) Begin(_afterRise.State, _afterRise.Seconds);
                 break;
-            case PetState.ToRaven when _stateLeft <= 0:
+            case PetState.TakeOff when _stateLeft <= 0:
                 TakePath(PlanFlight());
                 break;
-            case PetState.ToOdin when _stateLeft <= 0:
+            case PetState.Land when _stateLeft <= 0:
                 Enter(PetState.Idle, 3);
                 if (_landingLine is { } line) Speak?.Invoke(line);
                 _landingLine = null;
@@ -352,7 +352,7 @@ public sealed class Pet
             _pathIndex++;
         }
         if (_leaving) Enter(PetState.Gone, double.MaxValue);
-        else Enter(PetState.ToOdin, TransformTime);
+        else Enter(PetState.Land, TransformTime);
     }
 
     /// <summary>Up to the top, a few sweeps across it, then down to the taskbar or off the screen.</summary>

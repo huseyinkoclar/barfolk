@@ -24,8 +24,8 @@ public sealed record Strip(BitmapSource[] Frames, int Padding, Timing Timing)
 public sealed record Timing(double Fps = 8, int LoopFrom = 0, double? LoopFps = null);
 
 /// <summary>
-/// Loads one look from characters/odin/sprites/&lt;look&gt;; what a look doesn't have (the raven) comes from
-/// the sprites folder itself. An animation is either a strip of square frames ("walk_east.png")
+/// Loads a character's sprites folder, or one look from a folder inside it; what a look doesn't have
+/// (Odin's raven) comes from the sprites folder itself. An animation is either a strip of square frames ("walk_east.png")
 /// or a folder of numbered PNGs ("walk_east/0.png"). A missing direction is mirrored from the
 /// other one, and a missing animation falls back to idle.
 /// </summary>
@@ -35,11 +35,8 @@ public sealed class Sprites
     readonly Dictionary<(string, bool), Strip> _strips = [];
     readonly Dictionary<string, Timing> _timings;
 
-    /// <summary>looks.json: folder name -> name in the menu. The first one is the default.</summary>
-    public static List<KeyValuePair<string, string>> Looks(string folder) =>
-        [.. JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(folder, "looks.json")))!];
-
-    public Sprites(string folder, string look)
+    /// <param name="look">Empty for a character with only one look.</param>
+    public Sprites(string folder, string look = "")
     {
         (_shared, _folder) = (folder, Path.Combine(folder, look));
         _timings = JsonSerializer.Deserialize<Dictionary<string, Timing>>(File.ReadAllText(Path.Combine(folder, "sprites.json")))!;

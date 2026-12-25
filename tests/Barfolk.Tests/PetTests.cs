@@ -128,7 +128,7 @@ public class PetTests
         pet.StartFlight();
         Assert.False(pet.Grab());
         pet.Stroke();
-        Assert.Equal(PetState.ToRaven, pet.State);
+        Assert.Equal(PetState.TakeOff, pet.State);
     }
 
     [Fact]
@@ -211,7 +211,7 @@ public class PetTests
     [Theory]
     [InlineData(1, PetState.Idle, "poke")]
     [InlineData(2, PetState.Run, "run")]
-    [InlineData(3, PetState.ToRaven, "flee")]
+    [InlineData(3, PetState.TakeOff, "flee")]
     public void Clicked_while_sitting_he_gets_up_first(int clicks, PetState then, string line)
     {
         var pet = Make();
@@ -255,14 +255,14 @@ public class PetTests
     {
         var pet = Make();
         UntilSeated(pet);
-        pet.Speak += _ => { Assert.False(pet.IsRaven); pet.Talk(5); }; // what the window does
+        pet.Speak += _ => { Assert.False(pet.InFlight); pet.Talk(5); }; // what the window does
         for (var i = 0; i < 3; i++) pet.Click();
         pet.Click(); // impatience does not hurry or stop him
-        Run(pet, 4.8, () => Assert.False(pet.IsRaven));
+        Run(pet, 4.8, () => Assert.False(pet.InFlight));
         Assert.Equal((PetState.Idle, "talk"), (pet.State, pet.Animation));
         Assert.Equal(["flee"], _said);
         Run(pet, 0.3);
-        Assert.Equal(PetState.ToRaven, pet.State);
+        Assert.Equal(PetState.TakeOff, pet.State);
         Run(pet, 30);
         Assert.Equal(PetState.Gone, pet.State);
         Assert.Equal(["flee"], _said);
@@ -275,13 +275,13 @@ public class PetTests
     public void Clicked_as_a_raven_he_answers_after_landing()
     {
         var pet = Make();
-        pet.Speak += _ => Assert.False(pet.IsRaven);
+        pet.Speak += _ => Assert.False(pet.InFlight);
         pet.StartFlight();
         Run(pet, 2);
         pet.Click();
         Assert.Empty(_said);
-        while (pet.IsRaven) pet.Tick(0.016);
-        Assert.Equal(["raven"], _said);
+        while (pet.InFlight) pet.Tick(0.016);
+        Assert.Equal(["midair"], _said);
     }
 
     [Fact]
@@ -318,27 +318,39 @@ public class ContentTests
     public void Recognises_what_is_in_front(string process, string title, string expected) =>
         Assert.Equal(expected, Activity.Load(Path.Combine(Assets, "apps.json")).Categorize(process, title));
 
-    [Fact]
-    public void Every_category_has_lines()
+    [Theory, MemberData(nameof(Characters))]
+    public void Every_category_has_lines(string id)
     {
-        var lines = Lines.Load(Path.Combine(Assets, "characters", "odin", "lines", "tr.json"));
+        var lines = Lines.Load(Character.All(Assets).Single(c => c.Id == id).Lines);
         var rules = System.Text.Json.JsonSerializer.Deserialize<AppRules>(File.ReadAllText(Path.Combine(Assets, "apps.json")))!;
-        string[] own = ["hello", "welcome", "random", "report", "long", "share", "night", "poke", "run", "flee", "return", "wake", "stroke", "drop", "raven", "browser"];
+        string[] own = ["hello", "welcome", "random", "report", "long", "share", "night", "poke", "run", "flee", "return", "wake", "stroke", "drop", "midair", "browser"];
         Assert.All(own.Concat(rules.Sites.Keys).Concat(rules.Apps.Keys).Where(c => c != "meeting"), c => Assert.NotNull(lines.Pick(c)));
     }
 
-    [Fact]
-    public void Every_look_has_its_own_art_for_every_animation()
+    public static TheoryData<string> Characters => [.. Character.All(Assets).Select(c => c.Id)];
+
+    [Theory, MemberData(nameof(Characters))]
+    public void Every_look_has_its_own_art_for_every_animation(string id)
     {
-        var folder = Path.Combine(Assets, "characters", "odin", "sprites");
+        var character = Character.All(Assets).Single(c => c.Id == id);
         string[] all = ["walk", "run", "talk", "sit", "sleep", "surprised", "angry", "happy", "held", "transform", "fly", "glide"];
-        Assert.All(Sprites.Looks(folder), look =>
+        Assert.All(character.Looks?.Keys.ToArray() ?? [""], look =>
         {
-            var sprites = new Sprites(folder, look.Key);
-            Assert.InRange(sprites.BodyHeight, 50, 80);
+            var sprites = new Sprites(character.Sprites, look);
+            Assert.InRange(sprites.BodyHeight, 40, 80);
             var idle = sprites.Get("idle", true);
             Assert.All(all, name => Assert.NotSame(idle, sprites.Get(name, true))); // a missing one falls back to idle
         });
+    }
+
+    [Fact]
+    public void An_unknown_look_falls_back_to_the_default()
+    {
+        var odin = Character.All(Assets)[0];
+        Assert.Equal("odin", odin.Id);
+        Assert.Equal("horned-helmet", odin.LookOr(null));
+        Assert.Equal("horned-helmet", odin.LookOr("crown"));
+        Assert.Equal("wizard-hat", odin.LookOr("wizard-hat"));
     }
 
     [Fact]

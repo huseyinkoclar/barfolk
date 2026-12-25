@@ -59,7 +59,7 @@ public class ClickWindowTests
         foreach (var look in new[] { "wizard-hat", "horned-helmet" })
         {
             var portrait = window.Portrait;
-            window.Wear(look);
+            window.Become("odin", look);
             if (look == "horned-helmet") Assert.NotSame(portrait, window.Portrait);
             await Task.Delay(200);
         }
@@ -75,7 +75,7 @@ public class ClickWindowTests
         Assert.False(window.IsVisible);
         window.Call();
         Assert.True(window.IsVisible);
-        await LiveWindow.Until(() => log().Contains(" ToOdin "), "landing");
+        await LiveWindow.Until(() => log().Contains(" Land "), "landing");
     });
 }
 
@@ -91,8 +91,9 @@ public class ShareWindowTests
     static readonly WndProc Proc = DefWindowProcW;
 
     [Fact]
-    public void Greets_the_viewers_when_zoom_starts_sharing() => LiveWindow.Run(async (_, log) =>
+    public void Greets_the_viewers_when_zoom_starts_sharing() => LiveWindow.Run(async (window, log) =>
     {
+        window.Become("odin"); // whoever the settings on this computer say
         // A stand-in for Zoom's floating toolbar: same class name, 1x1 and off screen.
         var cls = new WndClass { Proc = Proc, Name = "ZPFloatToolbarClass" };
         RegisterClassW(ref cls);
