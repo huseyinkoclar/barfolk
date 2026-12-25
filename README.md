@@ -64,7 +64,7 @@ How it stays that low:
 ## Private
 
 - Barfolk makes no network requests.
-- To pick a joke, it looks at the name of the app in front and, for browsers, checks the window title against a short keyword list (`YouTube`, `GitHub`...). It also notices full-screen apps and meetings, so it can keep quiet. None of this is saved or sent.
+- To pick a joke, it looks at the name of the app in front and, for browsers, checks the window title against a short keyword list (`YouTube`, `GitHub`...). Neither is saved or sent.
 - It does not record keys, take screenshots, or read page contents. It only asks Windows how long ago the last input was, so your character knows when to nap.
 - The only file it writes is `%APPDATA%\Barfolk\settings.json`, which remembers your character, its look and whether it is muted.
 
