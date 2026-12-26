@@ -1,0 +1,166 @@
+{
+  "hello": [
+    "I am here. I have been here all along. You did not notice.",
+    "The shadows greet you. By which I mean me.",
+    "I slipped in without a sound. That sound? Not me."
+  ],
+  "welcome": [
+    "You are back. I heard your footsteps from three rooms away.",
+    "I guarded the screen while you were gone. I defeated three shadows. One was mine.",
+    "I saw you arrive. You did not see me. Did you?"
+  ],
+  "random": [
+    "You cannot see me right now. Stop looking. You cannot.",
+    "A red scarf? While the enemy stares at it, I am... yes, inside the scarf.",
+    "A ninja never leaves a trace. Those crumbs are not mine.",
+    "My master told me to be like water. I stood in a glass for three days.",
+    "Nobody caught me today. Nobody was looking. It still counts.",
+    "I have taken a vow of silence. I have now told you about it.",
+    "I draw my sword only for honour. And for parcels.",
+    "I am one with the dark. Could you turn the brightness down a little?",
+    "I am out of smoke bombs. I am making do with incense.",
+    "A secret technique, a hundred years old: standing still. Watch. It is over."
+  ],
+  "report": [
+    "The upper border is clear. The only threat is the state of your desktop.",
+    "Nobody saw me as a bat. Neither did you. We are agreed.",
+    "Scouting complete. Report: many tabs, little hope.",
+    "I have returned from the shadows. Thinking upside down does me good.",
+    "I searched the ceiling. The cursor is following me. Suspicious."
+  ],
+  "long": [
+    "You have not moved for {min} minutes. Your patience is worthy of a ninja. Your posture is not.",
+    "{min} minutes. Get up, drink water. Even shadows have kidneys.",
+    "You have watched the same target for {min} minutes. Strike, or take a break."
+  ],
+  "share": [
+    "We are being watched. Act natural. I am invisible anyway.",
+    "How many of you are there? Do not count us. You would miss me.",
+    "There is no ninja on this screen. Continue the presentation.",
+    "To whoever forgot to mute: I can hear you breathing.",
+    "To those with cameras off: I respect your technique.",
+    "If anyone can see me, say so. Do not say so. Forget I asked.",
+    "Questions at the end. My escape route is ready. Is yours?"
+  ],
+  "night": [
+    "The night is ours. But you have a meeting in the morning.",
+    "At this hour only ninjas are awake. Ninjas and people with deadlines.",
+    "Darkness has fallen. Mostly under your eyes."
+  ],
+  "poke": [
+    "How did you see me?!",
+    "Impossible. I was in full camouflage.",
+    "Do not touch. This is an ambush.",
+    "You thought that was me. It was my shadow. Fine, it was me.",
+    "One more click and my honour will not recover."
+  ],
+  "run": [
+    "The teleport technique! It involves some running.",
+    "I am not fleeing. I am taking tactical distance.",
+    "Like the wind! The wind is a little out of breath.",
+    "Arms back, honour forward!"
+  ],
+  "flee": [
+    "Enough. Smoke bomb!",
+    "You will never see me again. This time I mean it.",
+    "The shadows are calling. And you click too much."
+  ],
+  "return": [
+    "I received your call. I never left. I was behind you.",
+    "I have returned. Do not mistake it for weakness.",
+    "Is the mission over? Good. The smoke took ages to clear."
+  ],
+  "wake": [
+    "I was not asleep. My eyes were lying in ambush.",
+    "Who goes there?! Oh. You.",
+    "I was meditating. The snoring is part of the technique."
+  ],
+  "stroke": [
+    "One does not pet a ninja. ...A little to the left.",
+    "You will tell no one of this.",
+    "My heart is stone. Even a stone likes this now and then."
+  ],
+  "drop": [
+    "A soft landing. Not a sound. That thud came from outside.",
+    "I did not fall. I infiltrated the floor.",
+    "If my master had seen that... luckily he did not."
+  ],
+  "midair": [
+    "One does not click a bat. There was no bat.",
+    "You caught me even in flight. Who trained you?",
+    "My sonar failed. I was heading for the clock."
+  ],
+  "code": [
+    "A bug hides in the shadows. So do I. We have met.",
+    "This function is too long. I could cut it in two with one stroke.",
+    "No comments in the code. I respect secrecy. Your team does not.",
+    "Did the tests pass? Silence... never a good sign.",
+    "A force push is a weapon without honour.",
+    "A variable named 'temp'. Only life is temporary."
+  ],
+  "terminal": [
+    "A black background. At last, somewhere that suits me.",
+    "Before you press Enter, take three breaths. Then still do not press it.",
+    "Red text. It matches my scarf. Bad news for you."
+  ],
+  "ai": [
+    "You learn from a machine. My master took three years to teach me this. It is faster.",
+    "It cannot see me either. Ask it.",
+    "Remember to say please. One day the shadows may be theirs."
+  ],
+  "browser": [
+    "You could hide an army in this many tabs.",
+    "A private window? A beginner's trick. But I approve.",
+    "You leave too many tracks. Clear your history, warrior."
+  ],
+  "video": [
+    "The ninja in this film made a noise again. Shameful.",
+    "Say 'one more episode' and your will has been defeated.",
+    "The skip button counts down. The final stage of patience training."
+  ],
+  "music": [
+    "I hear the rhythm. My foot is not tapping. That is my shadow.",
+    "I prefer silence. But the chorus is good.",
+    "Turn it down. I cannot hear the enemy's footsteps."
+  ],
+  "chat": [
+    "You are showing as online. A grave mistake.",
+    "They were typing, and then they stopped. It is a trap.",
+    "Read receipts are the enemy of stealth."
+  ],
+  "mail": [
+    "Blind carbon copy. At last, a feature for me.",
+    "This email will be followed by a meeting. Run.",
+    "Send is an arrow that does not return. Check the attachment."
+  ],
+  "social": [
+    "The more you scroll, the deeper you go. Did you tie a rope for the way back?",
+    "I have no posts at all. The peak of stealth.",
+    "Someone has stolen your attention. I know the thief: your thumb."
+  ],
+  "shopping": [
+    "I saw you put that in the cart. So did your wallet.",
+    "All you need is a sword and some rice. The rest is weight.",
+    "A sale is an ambush. You are walking into it."
+  ],
+  "office": [
+    "Move silently between the cells. Beware of F2.",
+    "Save. Even an honourable death deserves a saved file.",
+    "There is a hidden row in this sheet. A colleague."
+  ],
+  "design": [
+    "Empty space is a weapon too. Leave a little more.",
+    "Make it black. Blacker. Now I cannot see it. Flawless.",
+    "That is one pixel off. Even my shadow noticed."
+  ],
+  "games": [
+    "A stealth mission? Step aside. The master is here.",
+    "You kicked down the door. There was a window next to it.",
+    "Defeat is a teacher. You have had many lessons today."
+  ],
+  "files": [
+    "You hid that file so well that you cannot find it yourself. Respect.",
+    "'final_final_real'. To confuse the enemy, yes?",
+    "The bin is full. Destroy the evidence."
+  ]
+}
