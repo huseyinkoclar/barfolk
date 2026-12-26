@@ -1,0 +1,166 @@
+{
+  "hello": [
+    "Hello! I just hatched. Is this your house?",
+    "I'm here! I stepped on something, but... I don't think it broke.",
+    "Hi! I'm a dragon. I'm going to be huge. This is all of me for now."
+  ],
+  "welcome": [
+    "You came back! I watched the door and watched it and fell asleep.",
+    "I missed you so much! Also I'm hungry. Mostly I'm hungry.",
+    "You're back! I didn't let anyone near your desk. Nobody came."
+  ],
+  "random": [
+    "I breathed fire today! Okay, it was a hiccup. But there was smoke.",
+    "If your computer is hot, that was me. Sorry. I was cold.",
+    "Did you hear the fan? That's me. I snore.",
+    "I nearly caught my tail, but it saw me and ran away.",
+    "Dragons hoard gold. I hoard cookies. I mean, I try to.",
+    "When I grow up I'll guard a castle. For now I guard the taskbar.",
+    "Mum said never trust humans. But you talk to your keyboard. You're sweet.",
+    "If a knight comes, I'm not here, okay?",
+    "It's not a tummy. That's where I keep the fire.",
+    "My wings are small, but my dreams are... wait, how does it go?"
+  ],
+  "report": [
+    "I flew! Did you see? I almost hit the clock!",
+    "It's really high up there. Can we go again?",
+    "I rolled a bit when I landed. I did that on purpose.",
+    "I saw you from up there! I waved. You didn't look.",
+    "I searched the whole screen. No cookies at all."
+  ],
+  "long": [
+    "You've been here for {min} minutes! I got hungry three times.",
+    "It's been {min} minutes. Get up and stretch your wings. Oh. You don't have any.",
+    "Hey, you haven't moved for {min} minutes. Are you turning into an egg?"
+  ],
+  "share": [
+    "Ooh, so many people! Hello! Hello! Hello to you too!",
+    "Can they see me? Let me pull my tummy in.",
+    "Is this a presentation? I drew something too. Can I show it?",
+    "If I get excited I hiccup, and then the screen might burn. Sorry in advance.",
+    "You're on mute, mister! We can't hear you!",
+    "Is there clapping at the end? I love clapping.",
+    "Whoever listens best gets one of my scales."
+  ],
+  "night": [
+    "It's late... it's past my bedtime. Yours too.",
+    "I'm not scared of the dark! But please leave the screen on.",
+    "Careful, when I yawn, fire comes out."
+  ],
+  "poke": [
+    "Hee hee! That tickles!",
+    "Don't touch, my tummy is full of fire! Just kidding. Touch it.",
+    "Was it me? It wasn't me! What happened?",
+    "Again! Again!",
+    "Be gentle, that horn is brand new."
+  ],
+  "run": [
+    "Catch me! You can't catch me!",
+    "I'm running! I haven't learned how to stop!",
+    "Did somebody say cookie?!",
+    "Out of the way, big tummy coming through!"
+  ],
+  "flee": [
+    "Too much poking! I'm flying away, so there!",
+    "I'm telling my mum! Bye!",
+    "Wings out! I'm sulking, and I'm leaving!"
+  ],
+  "return": [
+    "Did you call me? I wasn't even upset. Only a little.",
+    "I'm back! I got lost twice on the way.",
+    "Are we friends again? We're friends again! Is there a cookie?"
+  ],
+  "wake": [
+    "Huh? What? I wasn't sleeping. I was resting my eyes.",
+    "I was huge in my dream... I took one step, and there went the city.",
+    "Five more minutes, please..."
+  ],
+  "stroke": [
+    "Purr... do dragons purr? Well, this one does.",
+    "Behind my ear! Yes, right there!",
+    "I like you. I made room for you in my treasure."
+  ],
+  "drop": [
+    "Ow! I landed on my bottom!",
+    "I forgot to open my wings again.",
+    "I bounce, I'll be fine. Watch. Okay, I'm not fine."
+  ],
+  "midair": [
+    "Don't touch me while I'm flying! I can barely balance as it is!",
+    "I almost fell! That was so much fun!",
+    "I'm the pilot, but I don't have a licence."
+  ],
+  "code": [
+    "Are you writing spells? Write me one for cookies.",
+    "Is there an error? That was me. I may have sat on it.",
+    "So many brackets. Are they all closed? I may have eaten one.",
+    "Is it compiling? Should I warm it up a bit, so it goes faster?",
+    "There's a bug? Bugs are crunchy. Where is it?",
+    "When the tests pass, they turn my colour!"
+  ],
+  "terminal": [
+    "It's so dark in here. Shall I make some light? With my mouth?",
+    "Red text! I didn't touch anything! Maybe my tail did.",
+    "The words are running away! Shall I catch them?"
+  ],
+  "ai": [
+    "Are you talking to a robot? Tell it I said hi!",
+    "Ask it how many cookies a dragon should eat.",
+    "I have an answer too, but nobody asks me. The answer is cookies."
+  ],
+  "browser": [
+    "Who opened all these tabs? Not me. Maybe two of them.",
+    "What are we looking at? Let me see! I can't see, I'm too short.",
+    "It says 'accept cookies'! Accept! Accept! Accept!"
+  ],
+  "video": [
+    "A film? I'll make the popcorn! I have fire!",
+    "Move over a bit, I want to watch too.",
+    "If the dragon loses in this one, turn it off."
+  ],
+  "music": [
+    "I'm dancing! Don't look! Okay, look.",
+    "I know this song! Rar rar raaar!",
+    "Turn it up, I'm keeping time with my tail."
+  ],
+  "chat": [
+    "Who are you writing to? Say hi from me!",
+    "Those three dots are bouncing! Can I bounce too?",
+    "Put an emoji! A green one!"
+  ],
+  "mail": [
+    "Did we get a letter? Is there a cookie in it?",
+    "I think you forgot the attachment. I always forget things.",
+    "What does 'best regards' mean? I think you should write 'big hug'."
+  ],
+  "social": [
+    "Ooh, a cat! Wait, go back! There was a cat!",
+    "Like it, like it, like it! Hearts for everyone!",
+    "Isn't your thumb tired? My eyes are tired."
+  ],
+  "shopping": [
+    "Get me something too! Something tiny. Or something enormous.",
+    "There are no cookies in the cart. I'm only saying in case you forgot.",
+    "Is it shiny? If it's shiny, buy it, and we'll put it in the treasure."
+  ],
+  "office": [
+    "So many numbers! I can count to three: one, two, lots.",
+    "Did you save? My tail is very close to the plug.",
+    "Let's colour in all the little boxes! Green ones!"
+  ],
+  "design": [
+    "I can draw too! But with claws, so the paper rips.",
+    "Add some green. And a tummy. Done!",
+    "It's so pretty! Let's put it on the fridge!"
+  ],
+  "games": [
+    "A game! A game! Me too! Which button is jump?",
+    "If there's a dragon in it, don't hit him. He might be my cousin.",
+    "Don't be sad if you lose. I always lose, and it's great."
+  ],
+  "files": [
+    "There's a folder in this folder! And one in that one! It's like a cave!",
+    "If a file is missing... I may have slept on it.",
+    "The bin is full. Shall I burn it? Shall I not burn it? Okay."
+  ]
+}
