@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using Microsoft.Win32;
@@ -14,11 +15,17 @@ public sealed class Settings
     public string? Character { get; set; }
     public string? Look { get; set; }
 
+    /// <summary>"tr" or "en". Settings saved before there was a choice don't mention it, and were Turkish.</summary>
+    public string Language { get; set; } = "tr";
+
     public static Settings Load()
     {
-        try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(File_)) ?? new(); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return new(); }
+        try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(File_)) ?? New(); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return New(); }
     }
+
+    /// <summary>The first start: speak the language Windows does.</summary>
+    static Settings New() => new() { Language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" ? "tr" : "en" };
 
     public void Save()
     {
