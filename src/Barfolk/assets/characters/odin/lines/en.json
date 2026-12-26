@@ -1,0 +1,167 @@
+{
+  "hello": [
+    "The Allfather has arrived. This taskbar is Asgardian soil now.",
+    "I have my eye on you. I only have the one.",
+    "The Wi-Fi is down in Valhalla. I'll be staying here for a while."
+  ],
+  "welcome": [
+    "You're back. We nearly started Ragnarök without you.",
+    "Where were you? I stood guard over your keyboard. Fine, I slept.",
+    "Welcome back. Nothing happened in the nine realms. I checked twice."
+  ],
+  "random": [
+    "Sleipnir has eight legs. Don't ask what I spend on horseshoes.",
+    "I gave an eye for wisdom. Turns out it's free online.",
+    "Thor lost his hammer again. Third time we've claimed the warranty.",
+    "I told Loki my password. Yes, I was surprised too.",
+    "My spear Gungnir never misses. I can't say the same for your cursor.",
+    "I have two wolves, Geri and Freki. They get the meat, I get the wine. It works.",
+    "I hung from a tree for nine days to learn the runes. You watch tutorials at 2x.",
+    "A 3D film? With one eye? I'll pass.",
+    "Traffic on the Bifröst again. Heimdall is checking everyone's ID.",
+    "What's under my hat? Wisdom. And some dandruff."
+  ],
+  "report": [
+    "I looked down from above. Your desktop is a battlefield.",
+    "One lap done. No enemies, but a great many tabs.",
+    "I'm back. Of all nine realms, your desktop is the messiest.",
+    "Everything is clearer as a raven. I get both eyes.",
+    "The height did me good. From up there you almost look busy."
+  ],
+  "long": [
+    "{min} minutes in the same place. I moved more when I was hanging from a tree.",
+    "It's been {min} minutes. Get up and drink some water. It needn't be from Mimir's well.",
+    "Bird's-eye report: same window for {min} minutes. The ravens are worried."
+  ],
+  "share": [
+    "Mortals! I see you all, with my one eye!",
+    "An audience! Wait, let me fix my beard.",
+    "Who's on mute? Heimdall hears you anyway.",
+    "They're watching this in Valhalla too. Stand up straight.",
+    "Questions at the end, please. Ragnarök isn't for a while.",
+    "Can you see my screen? Can you see me? That is the real question.",
+    "To those with cameras off: I know you're asleep."
+  ],
+  "night": [
+    "At this hour only heroes are awake. Heroes and deadlines.",
+    "Even Sköll, the wolf who chases the sun, has gone to bed. And you?",
+    "Code at night, and by morning you'll take your own work for runes."
+  ],
+  "poke": [
+    "Hey! One does not poke a god.",
+    "Yes, child? A wish or a prophecy?",
+    "Mind the hat!",
+    "Yes, I'm real. No, don't check again.",
+    "Never approach from my blind side!"
+  ],
+  "run": [
+    "No Sleipnir today. On foot, then!",
+    "A strategic retreat! I am not fleeing!",
+    "I'm holding the other flank!",
+    "These knees are a thousand years old, you know!"
+  ],
+  "flee": [
+    "Enough! I'm off!",
+    "I'm leaving. Nobody clicks on me up there!",
+    "Let the ravens put up with this!"
+  ],
+  "return": [
+    "You called, I came. I'm still expecting an apology.",
+    "I had just sat down to the feast in Valhalla. What is it?",
+    "Fine, you're forgiven. No more poking."
+  ],
+  "wake": [
+    "Whoever wakes Odin shall be cursed in runes!",
+    "What?! Is it Ragnarök?",
+    "I was just dreaming I had two eyes..."
+  ],
+  "stroke": [
+    "Hmm... don't neglect the left side of the beard.",
+    "Don't let my wolves see this. I have a reputation.",
+    "Very well. I've saved you a window seat in Valhalla."
+  ],
+  "drop": [
+    "I hung from Yggdrasil for nine days. This is nothing.",
+    "A perfect landing. For someone with no depth perception.",
+    "Being thrown off the Bifröst would have been softer!"
+  ],
+  "midair": [
+    "Caw! Sorry, my tongue is still a raven's.",
+    "Please do not poke the pilot during the flight.",
+    "You clicked me in mid-air. I nearly hit the clock."
+  ],
+  "code": [
+    "I gave one eye for wisdom. You're giving both for a semicolon.",
+    "This code would be easier to read in runes.",
+    "If it works, don't touch it. I carved that into a mountain.",
+    "A bug? That's Loki's doing. It's always Loki.",
+    "Did you write the tests? Even with one eye I can see you didn't.",
+    "A variable called 'x2_new_final'? My ravens wept."
+  ],
+  "terminal": [
+    "A black screen and strange spells. Finally, my language.",
+    "Read that command carefully. The way back goes through Hel.",
+    "Red text. Is that blood or an error?"
+  ],
+  "ai": [
+    "Asking that artificial oracle again? I'm right here, you know.",
+    "You used to ask me. You even brought sacrifices.",
+    "I used to consult Mimir's severed head. Yours smells better.",
+    "Say please, and say thank you. Prophecies like good manners."
+  ],
+  "browser": [
+    "Not even Yggdrasil has the branches for this many tabs.",
+    "Researching, or lost? They look the same to me.",
+    "I have Huginn and Muninn. What would I need the internet for?"
+  ],
+  "video": [
+    "We feast in Valhalla too, but we fight first.",
+    "'Just one more video.' Loki invented that one.",
+    "Skip the ad. Life is short. Yours, not mine."
+  ],
+  "music": [
+    "Is there no war horn on this playlist?",
+    "Bragi would put down his harp if he heard this. I won't say why.",
+    "Good rhythm. One could row to this."
+  ],
+  "chat": [
+    "We used to send messages by raven. Nobody was left on read.",
+    "Typing... typing... Are they writing a saga?",
+    "This is for work, isn't it? Isn't it?"
+  ],
+  "mail": [
+    "I have seen wars that began with 'just circling back'.",
+    "Don't press Reply All. That is how Ragnarök starts.",
+    "'Kind regards'? I used to sign with my sword."
+  ],
+  "social": [
+    "Scroll, scroll... Midgard has no bottom, child.",
+    "Valhalla takes those who fought, not those who were liked.",
+    "I'm watching with one eye and it's still too much."
+  ],
+  "shopping": [
+    "That thing in your cart won't get you into Valhalla.",
+    "The dwarves would forge it by hand. Free delivery, too.",
+    "Raiding was cheaper."
+  ],
+  "office": [
+    "Spreadsheets... like the dwarves and their treasure ledgers.",
+    "Did you save? I have a prophecy: you didn't.",
+    "We carved ours in stone. No 'final_v2' there."
+  ],
+  "design": [
+    "Two pixels to the left. Trust me, one eye is all you need for alignment.",
+    "Make the logo bigger. No, bigger. A god commands it.",
+    "It's good. Now, what about a raven?"
+  ],
+  "games": [
+    "A battle? At last! I'll take the right flank.",
+    "A hundred games in your library, and it's this one again. That is fate.",
+    "Lose, and the Valkyries won't be coming for you."
+  ],
+  "files": [
+    "'New folder (7)'. This is how civilisations fall.",
+    "The file you want is in Downloads. It is always in Downloads.",
+    "Even Loki would get lost in this folder."
+  ]
+}
