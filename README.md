@@ -26,7 +26,7 @@ Takes himself very seriously and believes you cannot see him. Leaves in a cloud 
 
 ![The ninja sitting down, walking, running, vanishing in smoke as a bat and falling asleep](docs/ninja.gif)
 
-> The menu is in English or Turkish, whichever Windows is set to; change it under **Language**. The jokes are in Turkish for now. They live in one JSON file per character, so [translating them](#make-them-yours) needs no code.
+> The characters and the menu speak English or Turkish, whichever Windows is set to; change it under **Language**. The jokes live in one JSON file per character and language, so [rewriting them](#make-them-yours) needs no code.
 
 ## What they do
 
