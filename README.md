@@ -6,15 +6,15 @@ Barfolk is built to be forgotten about: **about 0.5% of a single CPU core on ave
 
 ## Pick your character
 
-Right-click the character or its tray icon and open **Karakter**. The change is instant, and your choice is remembered.
+Right-click the character or its tray icon and open **Character**. The change is instant, and your choice is remembered.
 
 ### Odin
 
-The Allfather, one eye on you and none on his own work. Turns into a raven to fly. Comes with a horned helmet or a wizard's hat, under **Görünüm** in the same menu.
+The Allfather, one eye on you and none on his own work. Turns into a raven to fly. Comes with a horned helmet or a wizard's hat, under **Look** in the same menu.
 
 ![Odin sitting down, walking, running and turning into a raven, and his wizard hat look](docs/odin.gif)
 
-### Baby dragon (*Yavru ejderha*)
+### Baby dragon
 
 Green, round and clumsy. Thinks about cookies, and takes the blame when your computer runs hot. Flies on its own wings.
 
@@ -26,7 +26,7 @@ Takes himself very seriously and believes you cannot see him. Leaves in a cloud 
 
 ![The ninja sitting down, walking, running, vanishing in smoke as a bat and falling asleep](docs/ninja.gif)
 
-> The characters speak Turkish for now, and so does the menu. Their lines live in one JSON file each, so [translating them](#make-them-yours) needs no code.
+> The menu is in English or Turkish, whichever Windows is set to; change it under **Language**. The jokes are in Turkish for now. They live in one JSON file per character, so [translating them](#make-them-yours) needs no code.
 
 ## What they do
 
@@ -66,7 +66,7 @@ How it stays that low:
 - Barfolk makes no network requests.
 - To pick a joke, it looks at the name of the app in front and, for browsers, checks the window title against a short keyword list (`YouTube`, `GitHub`...). Neither is saved or sent.
 - It does not record keys, take screenshots, or read page contents. It only asks Windows how long ago the last input was, so your character knows when to nap.
-- The only file it writes is `%APPDATA%\Barfolk\settings.json`, which remembers your character, its look and whether it is muted.
+- The only file it writes is `%APPDATA%\Barfolk\settings.json`, which remembers your character, its look, the language and whether it is muted.
 
 ## Install
 
@@ -79,7 +79,7 @@ mkdir "%LOCALAPPDATA%\Programs\Barfolk" 2>nul & curl -fL https://github.com/huse
 `--start-with-windows` brings your character back after a restart. Leave it out if you would rather not; the same switch is in the menu.
 
 - **Update:** quit from the menu, then run the command again.
-- **Uninstall:** untick *Windows ile başlat* in the menu, quit, and delete `%LOCALAPPDATA%\Programs\Barfolk`.
+- **Uninstall:** untick **Start with Windows** in the menu, quit, and delete `%LOCALAPPDATA%\Programs\Barfolk`.
 
 Works on 64-bit Windows 10 and 11. Windows may hide the tray icon behind the `^` arrow; drag it onto the taskbar to keep it in reach. The app is not code-signed, so SmartScreen may ask before the first start.
 
@@ -87,9 +87,9 @@ Works on 64-bit Windows 10 and 11. Windows may hide the tray icon behind the `^`
 
 Each character is a folder in `assets/characters` next to `Barfolk.exe`. Edit, restart, done. Add a folder and it shows up in the menu.
 
-- **Name:** `character.json` holds the name, what the menu calls the flight, and the looks if there is more than one.
+- **Name:** `character.json` holds the name, what the menu calls the flight, and the looks if there is more than one. `character.en.json` is the same in English.
 
-- **Jokes:** `lines/tr.json`, grouped by category. `{min}` becomes the number of minutes you have been in the same app.
+- **Jokes:** `lines/tr.json`, grouped by category. Put the English ones in `lines/en.json`; without it he tells the Turkish ones. `{min}` becomes the number of minutes you have been in the same app.
 - **Which app counts as what:** `assets/apps.json`.
 - **Looks:** Odin has one folder per look in `sprites/`, listed in his `character.json` with the name shown in the menu; the first is the default. Copy a folder, redraw it, add a line, and it can be picked. Anything a look leaves out comes from `sprites/` itself, like the raven.
 - **Animations:** each one is a strip of square frames named `<animation>_<east|west>.png`, or a folder of numbered PNGs. A missing direction is mirrored from the other. Speed and looping are in `sprites.json`.

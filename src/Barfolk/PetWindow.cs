@@ -16,7 +16,9 @@ public sealed class PetWindow : Window
 {
     static readonly TimeSpan AwayAfter = TimeSpan.FromMinutes(5), LongStay = TimeSpan.FromMinutes(45);
 
-    readonly List<Character> _characters;
+    readonly string _assets;
+    string _language;
+    List<Character> _characters;
     Character _character = null!; // these four are set by Become
     string _look = "";
     Sprites _sprites = null!;
@@ -51,7 +53,8 @@ public sealed class PetWindow : Window
     public PetWindow(string assets, StreamWriter? log)
     {
         _log = log;
-        _characters = Character.All(assets);
+        _assets = assets;
+        _characters = Character.All(assets, _language = _settings.Language);
         Become(_settings.Character ?? Character.Default, _settings.Look);
         _activity = Activity.Load(Path.Combine(assets, "apps.json"));
         _pet = new Pet(Screens(), _sprites.BodyHeight * _scale);
@@ -111,6 +114,13 @@ public sealed class PetWindow : Window
         ApplyDpi(_dpi);
         if (IsVisible) Frame();
         LookChanged?.Invoke();
+    }
+
+    /// <summary>Change the language of the menu and the jokes on the spot.</summary>
+    public void SpeakIn(string language)
+    {
+        _characters = Character.All(_assets, _language = language);
+        Become(_character.Id, _look);
     }
 
     void ApplyDpi(double dpi)
@@ -344,13 +354,14 @@ public sealed class PetWindow : Window
         menu.Items.Clear();
         void Add(string text, Action action, bool check = false) =>
             menu.Items.Add(new Forms.ToolStripMenuItem(text, null, (_, _) => action()) { Checked = check });
+        string In(string english, string turkish) => _language == "tr" ? turkish : english;
 
-        if (_pet.Left) Add("Geri çağır", Call);
+        if (_pet.Left) Add(In("Call back", "Geri çağır"), Call);
         else
         {
-            Add("Bir şey söyle", Comment);
+            Add(In("Say something", "Bir şey söyle"), Comment);
             Add(_character.Fly, () => { _pet.StartFlight(); Frame(); });
-            Add("Uyu", () => { _pet.Nap(); Frame(); });
+            Add(In("Sleep", "Uyu"), () => { _pet.Nap(); Frame(); });
         }
         menu.Items.Add(new Forms.ToolStripSeparator());
         void AddChoice(string title, IEnumerable<(string Name, bool Current, Action Pick)> choices)
@@ -360,12 +371,13 @@ public sealed class PetWindow : Window
                 list.DropDownItems.Add(new Forms.ToolStripMenuItem(name, null, (_, _) => pick()) { Checked = current });
             if (list.DropDownItems.Count > 1) menu.Items.Add(list);
         }
-        AddChoice("Karakter", _characters.Select(c => (c.Name, c == _character, (Action)(() => Choose(c.Id, _settings.Look)))));
-        AddChoice("Görünüm", (_character.Looks ?? []).Select(l => (l.Value, l.Key == _look, (Action)(() => Choose(_character.Id, l.Key)))));
-        Add("Sus", () => { _settings.Muted = !_settings.Muted; _settings.Save(); }, _settings.Muted);
-        Add("Windows ile başlat", () => Settings.StartsWithWindows = !Settings.StartsWithWindows, Settings.StartsWithWindows);
+        AddChoice(In("Character", "Karakter"), _characters.Select(c => (c.Name, c == _character, (Action)(() => Choose(c.Id, _settings.Look)))));
+        AddChoice(In("Look", "Görünüm"), (_character.Looks ?? []).Select(l => (l.Value, l.Key == _look, (Action)(() => Choose(_character.Id, l.Key)))));
+        AddChoice(In("Language", "Dil"), new[] { ("English", "en"), ("Türkçe", "tr") }.Select(l => (l.Item1, l.Item2 == _language, (Action)(() => ChooseLanguage(l.Item2)))));
+        Add(In("Mute", "Sus"), () => { _settings.Muted = !_settings.Muted; _settings.Save(); }, _settings.Muted);
+        Add(In("Start with Windows", "Windows ile başlat"), () => Settings.StartsWithWindows = !Settings.StartsWithWindows, Settings.StartsWithWindows);
         menu.Items.Add(new Forms.ToolStripSeparator());
-        Add("Çık", () => Application.Current.Shutdown());
+        Add(In("Quit", "Çık"), () => Application.Current.Shutdown());
     }
 
     void Choose(string id, string? look)
@@ -375,6 +387,14 @@ public sealed class PetWindow : Window
         (_settings.Character, _settings.Look) = (id, look);
         _settings.Save();
         if (newcomer) Say(_lines.Pick("hello"));
+    }
+
+    void ChooseLanguage(string language)
+    {
+        SpeakIn(language);
+        _settings.Language = language;
+        _settings.Save();
+        Say(_lines.Pick("hello"));
     }
 
     // ---- screens ----

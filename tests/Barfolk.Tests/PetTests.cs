@@ -321,10 +321,13 @@ public class ContentTests
     [Theory, MemberData(nameof(Characters))]
     public void Every_category_has_lines(string id)
     {
-        var lines = Lines.Load(Character.All(Assets).Single(c => c.Id == id).Lines);
         var rules = System.Text.Json.JsonSerializer.Deserialize<AppRules>(File.ReadAllText(Path.Combine(Assets, "apps.json")))!;
         string[] own = ["hello", "welcome", "random", "report", "long", "share", "night", "poke", "run", "flee", "return", "wake", "stroke", "drop", "midair", "browser"];
-        Assert.All(own.Concat(rules.Sites.Keys).Concat(rules.Apps.Keys).Where(c => c != "meeting"), c => Assert.NotNull(lines.Pick(c)));
+        Assert.All(["tr", "en"], (string language) =>
+        {
+            var lines = Lines.Load(Character.All(Assets, language).Single(c => c.Id == id).Lines);
+            Assert.All(own.Concat(rules.Sites.Keys).Concat(rules.Apps.Keys).Where(c => c != "meeting"), c => Assert.NotNull(lines.Pick(c)));
+        });
     }
 
     public static TheoryData<string> Characters => [.. Character.All(Assets).Select(c => c.Id)];
@@ -351,6 +354,23 @@ public class ContentTests
         Assert.Equal("horned-helmet", odin.LookOr(null));
         Assert.Equal("horned-helmet", odin.LookOr("crown"));
         Assert.Equal("wizard-hat", odin.LookOr("wizard-hat"));
+    }
+
+    [Theory, MemberData(nameof(Characters))]
+    public void Every_character_has_the_same_looks_in_both_languages(string id)
+    {
+        var turkish = Character.All(Assets).Single(c => c.Id == id);
+        var english = Character.All(Assets, "en").Single(c => c.Id == id);
+        Assert.NotEqual(turkish.Fly, english.Fly);
+        Assert.Equal(turkish.Looks?.Keys, english.Looks?.Keys);
+    }
+
+    [Fact]
+    public void A_language_nobody_wrote_falls_back_to_Turkish()
+    {
+        var odin = Character.All(Assets, "xx")[0];
+        Assert.Equal("Kuzgun ol, uç", odin.Fly);
+        Assert.EndsWith("tr.json", odin.Lines);
     }
 
     [Fact]

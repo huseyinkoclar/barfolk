@@ -63,6 +63,13 @@ public class ClickWindowTests
             if (look == "horned-helmet") Assert.NotSame(portrait, window.Portrait);
             await Task.Delay(200);
         }
+        foreach (var (language, quit) in new[] { ("en", "Quit"), ("tr", "Çık") })
+        {
+            window.SpeakIn(language);
+            window.Menu.Show(-9000, -9000);
+            Assert.Equal(quit, window.Menu.Items[^1].Text);
+            window.Menu.Close();
+        }
         await LiveWindow.Click(window, 1);
         await LiveWindow.Until(() => Said() == before + 1, "talk");
         await Task.Delay(600);
@@ -94,6 +101,7 @@ public class ShareWindowTests
     public void Greets_the_viewers_when_zoom_starts_sharing() => LiveWindow.Run(async (window, log) =>
     {
         window.Become("odin"); // whoever the settings on this computer say
+        window.SpeakIn("tr");
         // A stand-in for Zoom's floating toolbar: same class name, 1x1 and off screen.
         var cls = new WndClass { Proc = Proc, Name = "ZPFloatToolbarClass" };
         RegisterClassW(ref cls);
